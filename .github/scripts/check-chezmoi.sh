@@ -43,9 +43,11 @@ for f in .zshrc .zprofile .zshenv; do
 done
 git config --file "$DESTINATION/.gitconfig" --list > /dev/null
 
+jq -e '.enabledPlugins["mcp-servers@muhlba91"] and .extraKnownMarketplaces.muhlba91.autoUpdate' "$DESTINATION/.claude/settings.json" > /dev/null
+
 mode() { stat -c '%a' "$1" 2> /dev/null || stat -f '%Lp' "$1"; }
 if [[ "$(uname)" == Darwin ]]; then
-  jq empty "$DESTINATION/.claude/settings.json"
+  jq -e '.enabledPlugins["gopls-lsp@claude-plugins-official"]' "$DESTINATION/.claude/settings.json" > /dev/null
   jq empty "$DESTINATION/Library/Application Support/Code - Insiders/User/settings.json"
   # private files must stay private
   test "$(mode "$DESTINATION/.ssh")" = "700"
@@ -53,14 +55,15 @@ if [[ "$(uname)" == Darwin ]]; then
   test "$(mode "$DESTINATION/.ssh/config")" = "600"
   git config --file "$DESTINATION/.config/git/gpg-signing" --get user.signingkey > /dev/null
 else
-  # Linux (the dev VMs): the shell, git, tmux, vim, mise, the AWS profile and the fnox lease script; the host's own
-  # config signs the commits and provides the global fnox config
-  for f in Library .gnupg .ssh .config/fnox/config.toml .config/git/gpg-signing .claude; do
+  # Linux (the dev VMs): the shell, git, tmux, vim, mise, the AWS profile, the fnox lease script and the Claude Code
+  # settings; the host's own config signs the commits and provides the global fnox config
+  for f in Library .gnupg .ssh .config/fnox/config.toml .config/git/gpg-signing; do
     test ! -e "$DESTINATION/$f" || { echo "$f must not be applied on Linux" >&2; exit 1; }
   done
-  for f in .aws/config .config/fnox/aws-lease.sh; do
+  for f in .aws/config .config/fnox/aws-lease.sh .claude/settings.json; do
     test -e "$DESTINATION/$f" || { echo "$f must be applied on Linux" >&2; exit 1; }
   done
+  jq -e '.enabledPlugins["gopls-lsp@claude-plugins-official"] | not' "$DESTINATION/.claude/settings.json" > /dev/null
   if git config --file "$DESTINATION/.gitconfig" --get user.signingkey; then
     echo ".gitconfig must not set a signing key on Linux" >&2
     exit 1

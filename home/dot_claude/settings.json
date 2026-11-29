@@ -1,8 +1,0 @@
-{
-  "model": "sonnet",
-  "enabledPlugins": {
-    "gopls-lsp@claude-plugins-official": true
-  },
-  "effortLevel": "medium",
-  "theme": "auto"
-}

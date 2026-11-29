@@ -1,0 +1,20 @@
+{
+  "model": "sonnet",
+  "extraKnownMarketplaces": {
+    "muhlba91": {
+      "source": {
+        "source": "github",
+        "repo": "muhlba91/mcp-servers"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+{{- if eq .chezmoi.os "darwin" }}
+    "gopls-lsp@claude-plugins-official": true,
+{{- end }}
+    "mcp-servers@muhlba91": true
+  },
+  "effortLevel": "medium",
+  "theme": "auto"
+}

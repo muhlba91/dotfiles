@@ -6,7 +6,7 @@
 
 This repository contains my macOS (Apple Silicon) configuration, managed with [chezmoi](https://www.chezmoi.io): shell, git, GPG/SSH, editors, terminal, Homebrew packages, and VS Code extensions.
 
-On Linux (the dev VMs) it applies only the shell, git, tmux, vim and mise: the host's own configuration provides its identity (git signing, SSH, the global fnox config, Vault). The AWS profile and the fnox lease script apply on both (`aws sso login --use-device-code --profile ci-assume` on a VM).
+On Linux (the dev VMs) it applies only the shell, git, tmux, vim, mise and the Claude Code settings: the host's own configuration provides its identity (git signing, SSH, the global fnox config, Vault). The AWS profile and the fnox lease script apply on both (`aws sso login --use-device-code --profile ci-assume` on a VM).
 
 ---
 
@@ -49,7 +49,7 @@ The scripts in [`home/.chezmoiscripts/darwin/`](home/.chezmoiscripts/darwin/) ru
 
 ## Daily Usage
 
-Apps rewrite some managed files themselves (VS Code and Claude Code `settings.json`). Always check before applying:
+Apps rewrite some managed files themselves (VS Code and Claude Code `settings.json`). Always check before applying; on a dev VM the daily apply overwrites local edits of these files:
 
 ```bash
 chezmoi diff
@@ -83,6 +83,10 @@ Add or remove a package in [`home/.chezmoidata/packages.yaml`](home/.chezmoidata
 ### External Dependencies
 
 The archives in [`home/.chezmoiexternal.toml`](home/.chezmoiexternal.toml) are pinned to a tag or a commit and are updated by [Renovate](https://docs.renovatebot.com). The pinned archives contain no `.git`, so oh-my-zsh's own update mechanism is disabled.
+
+## Claude Code
+
+[`home/dot_claude/settings.json.tmpl`](home/dot_claude/settings.json.tmpl) holds the preferences and registers the marketplace of [muhlba91/mcp-servers](https://github.com/muhlba91/mcp-servers) with `autoUpdate`, so the MCP servers load on macOS and Linux without writing to `~/.claude.json`. The Go language server plugin is enabled on macOS only. Servers are added in that repository, not here.
 
 ## Secrets
 
