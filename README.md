@@ -86,7 +86,7 @@ The archives in [`home/.chezmoiexternal.toml`](home/.chezmoiexternal.toml) are p
 
 ## Claude Code
 
-[`home/dot_claude/settings.json.tmpl`](home/dot_claude/settings.json.tmpl) holds the preferences and registers the marketplace of [muhlba91/mcp-servers](https://github.com/muhlba91/mcp-servers) with `autoUpdate`, so the MCP servers load on macOS and Linux without writing to `~/.claude.json`. The Go language server plugin is enabled on macOS only. Servers are added in that repository, not here.
+[`home/dot_claude/settings.json.tmpl`](home/dot_claude/settings.json.tmpl) holds the preferences and registers the marketplace of [muhlba91/mcp-servers](https://github.com/muhlba91/mcp-servers) with `autoUpdate`, so the MCP servers load on macOS and Linux without writing to `~/.claude.json`. The Go language server plugin is enabled on macOS only. Claude Code registers a declared marketplace only in a running session and never installs its plugins, so [`home/.chezmoiscripts/run_after_40-claude-plugins.sh`](home/.chezmoiscripts/run_after_40-claude-plugins.sh) installs the plugin on every apply until it is present, on macOS and Linux. On a fresh machine `claude plugin marketplace add` rewrites the marketplace entry without `autoUpdate`; the next apply restores it. Servers are added in that repository, not here.
 
 ## Secrets
 
