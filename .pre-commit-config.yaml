@@ -34,13 +34,14 @@ repos:
     rev: v1.7.12
     hooks:
       - id: actionlint
-  - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.24.2
-    hooks:
-      - id: markdownlint-cli2
-        language_version: "22.11.0"
+  # the linter pinned in mise.toml (one version source)
   - repo: local
     hooks:
+      - id: rumdl
+        name: rumdl
+        entry: mise exec -- rumdl check
+        language: system
+        types: [markdown]
       - id: zsh-syntax
         name: zsh -n
         entry: zsh -c 'for f; do zsh -n "$f" || exit 1; done' --

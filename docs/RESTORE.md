@@ -53,6 +53,7 @@ The VS Code Java extension expects it there.
 ## 4. Setting Up GPG and YubiKey
 
 1. Import the public key, for example from a keyserver or a backup.
+
 1. Insert the YubiKey and let GnuPG learn the card:
 
    ```bash

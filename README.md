@@ -121,7 +121,7 @@ aws sso login --use-device-code --profile ci-assume
 
 ## Development
 
-Tool versions (actionlint, markdownlint-cli2, shellcheck) are managed with mise: run `mise trust` and `mise install` once, then use `pre-commit run --all-files`.
+Tool versions (actionlint, rumdl, shellcheck) are managed with mise: run `mise trust` and `mise install` once, then use `pre-commit run --all-files`.
 
 [pre-commit](https://pre-commit.com) runs the checks locally (commit message format, whitespace, secret detection, syntax checks):
 
