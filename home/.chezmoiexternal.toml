@@ -3,7 +3,7 @@
 # renovate: datasource=git-refs depName=https://github.com/ohmyzsh/ohmyzsh
 [".oh-my-zsh"]
     type = "archive"
-    url = "https://github.com/ohmyzsh/ohmyzsh/archive/6527e2354269f3579f0866b68bdf58c1c36820d0.tar.gz"
+    url = "https://github.com/ohmyzsh/ohmyzsh/archive/bb9193fa45531ff70a9beb969ddca40d5f3c8cb3.tar.gz"
     stripComponents = 1
 
 # renovate: datasource=github-tags depName=romkatv/powerlevel10k
