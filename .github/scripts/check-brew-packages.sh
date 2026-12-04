@@ -37,7 +37,7 @@ check() {
     local tap="${name%/*}" pkg="${name##*/}"
     if ! tap_tree "$tap" > /dev/null; then
       fail "tap repository for ${name} not found"
-    elif ! tap_tree "$tap" | grep -Eq "(^|/)${pkg}\.rb$"; then
+    elif ! grep -Eq "(^|/)${pkg}\.rb$" <<< "$(tap_tree "$tap")"; then
       fail "${kind} ${name} not found in its tap"
     fi
   elif ! curl -fsSL -o /dev/null "https://formulae.brew.sh/api/${kind}/${name}.json"; then
