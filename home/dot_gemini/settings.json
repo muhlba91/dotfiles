@@ -1,0 +1,13 @@
+{
+  "security": {
+    "auth": {
+      "selectedType": "gemini-api-key"
+    }
+  },
+  "model": {
+    "name": "auto-gemini-3"
+  },
+  "ui": {
+    "theme": "Default Light"
+  }
+}

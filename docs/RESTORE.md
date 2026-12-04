@@ -1,18 +1,21 @@
 # Restore
 
-How to rebuild a machine from this repository. The steps are in order; the repository is public, so nothing before step 3 requires credentials.
+How to rebuild a machine from this repository. The steps are in order; the repository is public, so the steps up to the GPG setup need no credentials.
 
-## 1. Command Line Tools
+## 1. Installing the Command Line Tools
+
+Install git and the compilers Homebrew needs:
 
 ```bash
 xcode-select --install
 ```
 
-## 2. Homebrew and chezmoi
+## 2. Installing Homebrew and Applying chezmoi
 
-Install [Homebrew](https://brew.sh) with its official installer, then chezmoi:
+Install [Homebrew](https://brew.sh), put it on the `PATH` for this shell, then install chezmoi:
 
 ```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 eval "$(/opt/homebrew/bin/brew shellenv)"
 brew install chezmoi
 ```
@@ -25,18 +28,19 @@ chezmoi init --apply muhlba91/dotfiles
 
 The apply does the following:
 
-- writes all dotfiles and configuration into `$HOME`,
-- extracts oh-my-zsh, powerlevel10k, the zsh plugins, and vim-airline,
-- installs all Homebrew taps, formulae, and casks (`brew bundle`), and fixes the permissions of the zsh completion directories,
-- installs the VS Code (Insiders) extensions,
-- installs the stable Rust toolchain,
-- writes the macOS defaults, and restarts Dock and Finder.
+- writes all dotfiles and configuration into `$HOME`
+- extracts oh-my-zsh, powerlevel10k, the zsh plugins and vim-airline
+- installs all Homebrew taps, formulae and casks (`brew bundle`) and fixes the permissions of the zsh completion directories
+- installs the VS Code (Insiders) extensions
+- installs the stable Rust toolchain
+- installs the Claude Code plugin of the MCP servers
+- writes the macOS defaults and restarts Dock and Finder
 
-The first run takes a while, because of the number of packages. If a step fails, fix the cause and run `chezmoi apply` again; the scripts only run again when they failed or their input changed.
+If a step fails, fix the cause and run `chezmoi apply` again; the scripts only run again when they failed or their input changed.
 
 **Attention**: if `~/.oh-my-zsh` or `~/.vim/pack/plugins/start/vim-airline` already exist as git clones (an existing machine, not a fresh one), move them away before the first apply.
 
-## 3. Java
+## 3. Linking Java
 
 Homebrew's `openjdk` is not visible to macOS tools until it is linked. This needs `sudo` and is not part of the apply:
 
@@ -46,17 +50,17 @@ sudo ln -sfn /opt/homebrew/opt/openjdk/libexec/openjdk.jdk /Library/Java/JavaVir
 
 The VS Code Java extension expects it there.
 
-## 4. GPG and YubiKey
+## 4. Setting Up GPG and YubiKey
 
 1. Import the public key, for example from a keyserver or a backup.
-2. Insert the YubiKey and let GnuPG learn the card:
+1. Insert the YubiKey and let GnuPG learn the card:
 
    ```bash
    gpg --card-status
    yk-learn
    ```
 
-3. Verify signing and SSH authentication through the agent:
+1. Verify signing and SSH authentication through the agent:
 
    ```bash
    echo test | gpg --clearsign
@@ -65,24 +69,29 @@ The VS Code Java extension expects it there.
 
 The configuration (`gpg.conf`, `gpg-agent.conf`, `scdaemon.conf`, SSH config) is already in place from step 2. Key material is never stored in this repository.
 
-## 5. Secrets
+## 5. Restoring the Secrets
 
 Recreate `~/.config/zsh/secrets.zsh` (mode `600`) from the password manager. It is sourced by `.zshrc` and deliberately not managed.
 
-## 6. Sign-ins
+## 6. Signing In
 
-- `gh auth login`
-- `aws sso login --profile ci-assume`
-- `gcloud auth login`
-- the Kubernetes configuration (`kubectl`, `talosctl`)
+Sign in to the command line tools:
 
-Then sign in to the applications: Raycast (import its export file), the cloud drive applications, and Claude.
+```bash
+gh auth login
+aws sso login --profile ci-assume
+gcloud auth login
+```
 
-## 7. Optional
+Restore the Kubernetes configuration for `kubectl` and `talosctl`. Then sign in to the applications: Raycast (import its export file), the cloud drive applications and Claude.
 
-Restore `~/gpg/` from the backup, if it is needed.
+## 7. Restoring Optional Files
 
-## 8. Verify
+Restore `~/gpg/` from the backup if it is needed.
+
+## 8. Verifying the Result
+
+List the differences from the repository and check the chezmoi setup:
 
 ```bash
 chezmoi status

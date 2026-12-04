@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # macOS preferences. Runs once; edit the file and run `chezmoi state delete-bucket --bucket=scriptState` to run it again.
 set -euo pipefail
 

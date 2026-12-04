@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Re-runs when the package lists in .chezmoidata/packages.yaml change.
 set -euo pipefail
 
@@ -8,12 +8,12 @@ if [[ -n "${DOTFILES_SKIP_BREW:-}" ]]; then
 fi
 
 BREW=/opt/homebrew/bin/brew
-if [[ ! -x "$BREW" ]]; then
-  echo "Homebrew is missing at $BREW: install it first (see docs/RESTORE.md)" >&2
+if [[ ! -x "${BREW}" ]]; then
+  echo "Homebrew is missing at ${BREW}: install it first (see docs/RESTORE.md)" >&2
   exit 1
 fi
 
-"$BREW" bundle --file=- <<'BREWFILE'
+"${BREW}" bundle --file=- <<'BREWFILE'
 {{ range .brew.taps -}}
 tap "{{ . }}"
 {{ end -}}

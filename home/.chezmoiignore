@@ -14,10 +14,23 @@
 gpg
 .claude/skills
 .claude.json
+.agents/skills
+# agent identity, state and conversations
+.gemini/google_accounts.json
+.gemini/installation_id
+.gemini/trustedFolders.json
+.gemini/state.json
+.gemini/projects.json
+.gemini/history
+.gemini/tmp
+.gemini/config/config.json
+.gemini/config/projects
+.gemini/antigravity-cli/*
+!.gemini/antigravity-cli/settings.json
 
 {{ if ne .chezmoi.os "darwin" }}
-# macOS only: Linux (the dev VMs) gets the shell, git, tmux, vim, mise, the AWS profile, the fnox lease script and the
-# Claude Code settings; the host's identity (git signing, SSH, the global fnox config, Vault) comes from its own configuration
+# macOS only: Linux (the dev VMs) gets the shell, git, tmux, vim, mise, the AWS profile, the fnox lease script, the
+# Claude Code settings and the Gemini and Antigravity CLI settings; the host's identity (git signing, SSH, the global fnox config, Vault) comes from its own configuration
 .chezmoiscripts/darwin/**
 Library
 .gnupg

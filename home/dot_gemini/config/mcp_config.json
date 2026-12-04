@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "flux-schema-catalog": {
+      "url": "https://schemas.fluxoperator.dev/mcp"
+    }
+  }
+}

@@ -13,6 +13,7 @@
   ],
   "mise": {
     "managerFilePatterns": [
+      "/(^|/)mise\\.toml$/",
       "/(^|/)dot_config/mise/config\\.toml$/"
     ]
   },

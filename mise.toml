@@ -1,2 +1,10 @@
+min_version = "2026.10.0"
+
+[settings]
+lockfile = true
+lockfile_platforms = ["macos-arm64", "linux-x64", "linux-arm64"]
+
 [tools]
 actionlint = "1.7.12"
+markdownlint-cli2 = "0.24.2"
+shellcheck = "0.12.0"
