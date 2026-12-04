@@ -6,7 +6,7 @@
 
 This repository contains the macOS (Apple Silicon) configuration, managed with [chezmoi](https://www.chezmoi.io): shell, git, GPG/SSH, editors, terminal, Homebrew packages and VS Code extensions.
 
-On Linux (the dev VMs) it applies only the shell, git, tmux, vim, mise, the Claude Code settings and the Gemini and Antigravity CLI settings: the host's own configuration provides its identity (git signing, SSH, the global fnox config, Vault). The AWS profile and the fnox lease script apply on both.
+On Linux (the dev VMs) it applies only the shell, git, tmux, vim, mise, the Claude Code settings and the Antigravity CLI MCP servers: the host's own configuration provides its identity (git signing, SSH, the global fnox config, Vault). The AWS profile and the fnox lease script apply on both.
 
 ---
 
@@ -95,7 +95,7 @@ The archives in `home/.chezmoiexternal.toml` are pinned to a tag or a commit and
 
 ## Antigravity CLI
 
-`agy` (the `antigravity-cli` cask) keeps its configuration in `~/.gemini`, shared with the Gemini CLI. Managed are `home/dot_gemini/settings.json`, `home/dot_gemini/antigravity-cli/private_settings.json` and `home/dot_gemini/config/mcp_config.json`. Accounts, installation IDs, trusted folders, conversations and logs are ignored in `home/.chezmoiignore`, as is `~/.agents/skills`, which links to the skill repositories.
+`agy` (the `antigravity-cli` cask) keeps its configuration in `~/.gemini`, shared with the Gemini CLI. Only `home/dot_gemini/config/mcp_config.json` is managed. `antigravity-cli/settings.json` is not: `agy` rewrites it and adds trusted folders to it. The Gemini CLI's `settings.json` is not managed either, because `agy` does not read it. Accounts, installation IDs, trusted folders, conversations and logs are ignored in `home/.chezmoiignore`, as is `~/.agents/skills`, which links to the skill repositories.
 
 **Attention**: the MCP servers are defined in two places. `agy` has no plugin marketplace like Claude Code, so `mcp_config.json` is a manual copy of `servers.json` in the `mcp-servers` repository. When you add or change a server there, make the same change in `mcp_config.json`, with `servers` renamed to `mcpServers`. The copy stays manual while there are only a few servers.
 

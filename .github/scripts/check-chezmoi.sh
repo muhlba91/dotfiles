@@ -56,12 +56,12 @@ if [[ "$(uname)" == Darwin ]]; then
   git config --file "${DESTINATION}/.config/git/gpg-signing" --get user.signingkey > /dev/null
 else
   # Linux (the dev VMs): the shell, git, tmux, vim, mise, the AWS profile, the fnox lease script, the Claude Code
-  # settings and the Gemini and Antigravity CLI settings; the host's own config signs the commits and provides the
+  # settings and the Antigravity CLI MCP servers; the host's own config signs the commits and provides the
   # global fnox config
   for f in Library .gnupg .ssh .config/fnox/config.toml .config/git/gpg-signing; do
     test ! -e "${DESTINATION}/${f}" || { echo "${f} must not be applied on Linux" >&2; exit 1; }
   done
-  for f in .aws/config .config/fnox/aws-lease.sh .claude/settings.json .gemini/settings.json; do
+  for f in .aws/config .config/fnox/aws-lease.sh .claude/settings.json .gemini/config/mcp_config.json; do
     test -e "${DESTINATION}/${f}" || { echo "${f} must be applied on Linux" >&2; exit 1; }
   done
   jq -e '.enabledPlugins["gopls-lsp@claude-plugins-official"] | not' "${DESTINATION}/.claude/settings.json" > /dev/null
