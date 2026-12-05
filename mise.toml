@@ -6,5 +6,5 @@ lockfile_platforms = ["macos-arm64", "linux-x64", "linux-arm64"]
 
 [tools]
 actionlint = "1.7.12"
-rumdl = "0.3.10"
+rumdl = "v0.3.11"
 shellcheck = "0.12.0"
