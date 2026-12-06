@@ -4,5 +4,7 @@ roots:
     path: ~/Documents/Finances/Invoices
   - label: household
     path: "~/Common Documents/Finances/Invoices"
+  - label: flying
+    path: ~/Documents/Flying
 sources:
   - mail
