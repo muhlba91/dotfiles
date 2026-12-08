@@ -2,4 +2,4 @@
 # Keep this to interpreters: CI tools belong in each repo's mise.toml.
 [tools]
 node = "26.14.0"
-python = "3.15.2"
+python = "3.15.3"
