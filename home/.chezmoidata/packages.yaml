@@ -93,6 +93,7 @@ brew:
   casks:
     - adobe-digital-editions
     - affinity
+    - antigravity
     - antigravity-cli
     - bbedit
     - calibre
