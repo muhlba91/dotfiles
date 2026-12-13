@@ -23,6 +23,22 @@
         "mcp-remote@0.18.3",
         "https://proxy.ai.home.muehlbachler.io/toolset/dev-write/mcp"
       ]
+    },
+    "home-read": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.18.3",
+        "https://proxy.ai.home.muehlbachler.io/toolset/home-read/mcp"
+      ]
+    },
+    "home-write": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.18.3",
+        "https://proxy.ai.home.muehlbachler.io/toolset/home-write/mcp"
+      ]
     }
   }
 }

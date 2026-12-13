@@ -44,7 +44,7 @@ done
 git config --file "${DESTINATION}/.gitconfig" --list > /dev/null
 
 jq -e '.enabledPlugins["mcp-servers@muhlba91"] and .extraKnownMarketplaces.muhlba91.autoUpdate' "${DESTINATION}/.claude/settings.json" > /dev/null
-jq -e '.permissions.allow | contains(["mcp(ops-read/*)", "mcp(dev-read/*)"])' "${DESTINATION}/.gemini/antigravity-cli/settings.json" > /dev/null
+jq -e '.permissions.allow | contains(["mcp(ops-read/*)", "mcp(dev-read/*)", "mcp(home-read/*)"])' "${DESTINATION}/.gemini/antigravity-cli/settings.json" > /dev/null
 
 mode() { stat -c '%a' "$1" 2> /dev/null || stat -f '%Lp' "$1"; }
 if [[ "$(uname)" == Darwin ]]; then

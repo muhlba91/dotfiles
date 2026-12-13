@@ -5,7 +5,7 @@
 {{-   $settings = fromJson .chezmoi.stdin -}}
 {{- end -}}
 {{- $permissions := get $settings "permissions" | default dict -}}
-{{- $allow := concat (get $permissions "allow" | default list) (list "mcp(ops-read/*)" "mcp(dev-read/*)") | uniq -}}
+{{- $allow := concat (get $permissions "allow" | default list) (list "mcp(ops-read/*)" "mcp(dev-read/*)" "mcp(home-read/*)") | uniq -}}
 {{- $_ := set $permissions "allow" $allow -}}
 {{- $_ := set $settings "permissions" $permissions -}}
 {{- toPrettyJson $settings -}}
