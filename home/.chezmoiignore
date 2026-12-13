@@ -26,12 +26,13 @@ gpg
 .gemini/tmp
 .gemini/config/config.json
 .gemini/config/projects
-.gemini/antigravity-cli
+.gemini/antigravity-cli/*
+!.gemini/antigravity-cli/settings.json
 .mcp-auth
 
 {{ if ne .chezmoi.os "darwin" }}
 # macOS only: Linux (the dev VMs) gets the shell, git, tmux, vim, mise, the AWS profile, the fnox lease script, the
-# Claude Code settings and the Antigravity CLI MCP servers; the host's identity (git signing, SSH, the global fnox config, Vault) comes from its own configuration
+# Claude Code settings and the Antigravity CLI MCP servers and permissions; the host's identity (git signing, SSH, the global fnox config, Vault) comes from its own configuration
 .chezmoiscripts/darwin/**
 Library
 .gnupg
