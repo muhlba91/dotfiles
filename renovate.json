@@ -41,6 +41,17 @@
         "# renovate: datasource=(?<datasource>git-refs) depName=(?<depName>\\S+)\\n\\[[^\\n]+\\]\\n\\s+type = \"archive\"\\n\\s+url = \"[^\"]+/archive/(?<currentDigest>[a-f0-9]{40})\\.tar\\.gz\""
       ],
       "currentValueTemplate": "master"
+    },
+    {
+      "description": "mcp-remote bridge of the antigravity cli mcp servers",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)dot_gemini/config/mcp_config\\.json$/"
+      ],
+      "matchStrings": [
+        "\"(?<depName>mcp-remote)@(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "npm"
     }
   ]
 }

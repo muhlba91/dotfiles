@@ -84,7 +84,7 @@ aws sso login --profile ci-assume
 gcloud auth login
 ```
 
-Restore the Kubernetes configuration for `kubectl` and `talosctl`. Then sign in to the applications: Raycast (import its export file), the cloud drive applications and Claude.
+Restore the Kubernetes configuration for `kubectl` and `talosctl`. Then sign in to the applications: Raycast (import its export file), the cloud drive applications and Claude. Start `agy` and sign in to the MCP gateway in the browser tabs that it opens.
 
 ## 7. Restoring Optional Files
 

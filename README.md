@@ -97,7 +97,9 @@ The archives in `home/.chezmoiexternal.toml` are pinned to a tag or a commit and
 
 `agy` (the `antigravity-cli` cask) keeps its configuration in `~/.gemini`, shared with the Gemini CLI. Only `home/dot_gemini/config/mcp_config.json` is managed. `antigravity-cli/settings.json` is not: `agy` rewrites it and adds trusted folders to it. The Gemini CLI's `settings.json` is not managed either, because `agy` does not read it. Accounts, installation IDs, trusted folders, conversations and logs are ignored in `home/.chezmoiignore`, as is `~/.agents/skills`, which links to the skill repositories.
 
-**Attention**: the MCP servers are defined in two places. `agy` has no plugin marketplace like Claude Code, so `mcp_config.json` is a manual copy of `servers.json` in the `mcp-servers` repository. When you add or change a server there, make the same change in `mcp_config.json`, with `servers` renamed to `mcpServers`. The copy stays manual while there are only a few servers.
+**Attention**: the MCP servers are defined in two places. `agy` has no plugin marketplace like Claude Code, so `mcp_config.json` is a manual copy of `servers.json` in the `mcp-servers` repository. When you add or change a server there, make the same change in `mcp_config.json`: add it under `mcpServers` with its URL as the last argument of `mcp-remote`. The copy stays manual while there are only a few servers.
+
+`agy` cannot sign in to the gateway's toolset URLs itself: LiteLLM advertises its origin as the OAuth `resource`, and `agy` expects the server URL. Each server therefore runs through [`mcp-remote`](https://github.com/punkpeye/mcp-remote), which opens the login in the browser and keeps the tokens in `~/.mcp-auth`.
 
 ## Secrets
 

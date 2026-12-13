@@ -1,13 +1,28 @@
 {
   "mcpServers": {
     "ops-read": {
-      "serverUrl": "https://proxy.ai.home.muehlbachler.io/toolset/ops-read/mcp"
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.18.3",
+        "https://proxy.ai.home.muehlbachler.io/toolset/ops-read/mcp"
+      ]
     },
     "dev-read": {
-      "serverUrl": "https://proxy.ai.home.muehlbachler.io/toolset/dev-read/mcp"
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.18.3",
+        "https://proxy.ai.home.muehlbachler.io/toolset/dev-read/mcp"
+      ]
     },
     "dev-write": {
-      "serverUrl": "https://proxy.ai.home.muehlbachler.io/toolset/dev-write/mcp"
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.18.3",
+        "https://proxy.ai.home.muehlbachler.io/toolset/dev-write/mcp"
+      ]
     }
   }
 }

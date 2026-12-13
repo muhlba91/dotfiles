@@ -27,6 +27,7 @@ gpg
 .gemini/config/config.json
 .gemini/config/projects
 .gemini/antigravity-cli
+.mcp-auth
 
 {{ if ne .chezmoi.os "darwin" }}
 # macOS only: Linux (the dev VMs) gets the shell, git, tmux, vim, mise, the AWS profile, the fnox lease script, the
