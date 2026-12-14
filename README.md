@@ -6,7 +6,7 @@
 
 This repository contains the macOS (Apple Silicon) configuration, managed with [chezmoi](https://www.chezmoi.io): shell, git, GPG/SSH, editors, terminal, Homebrew packages and VS Code extensions.
 
-On Linux (the dev VMs) it applies only the shell, git, tmux, vim, mise, the Claude Code settings and the Antigravity CLI MCP servers and permissions: the host's own configuration provides its identity (git signing, SSH, the global fnox config, Vault). The AWS profile and the fnox lease script apply on both.
+On Linux (the dev VMs) it applies only the shell, git, tmux, vim, mise, the Claude Code settings, the Antigravity CLI MCP servers and permissions and the agent instructions: the host's own configuration provides its identity (git signing, SSH, the global fnox config, Vault). The AWS profile and the fnox lease script apply on both.
 
 ---
 
@@ -92,6 +92,8 @@ The archives in `home/.chezmoiexternal.toml` are pinned to a tag or a commit and
 ## Claude Code
 
 `home/dot_claude/settings.json.tmpl` holds the preferences and registers the marketplace of [muhlba91/mcp-servers](https://github.com/muhlba91/mcp-servers) with `autoUpdate`, so the MCP servers load on macOS and Linux without writing to `~/.claude.json`. The Go language server plugin is enabled on macOS only. Claude Code registers a declared marketplace only in a running session and never installs its plugins, so `home/.chezmoiscripts/run_after_40-claude-plugins.sh` installs the plugin on every apply until it is present, on macOS and Linux. On a fresh machine `claude plugin marketplace add` rewrites the marketplace entry without `autoUpdate`; the next apply restores it. Servers are added in that repository; for `agy` they are also copied by hand (see [Antigravity CLI](#antigravity-cli)).
+
+`home/.chezmoitemplates/agent-instructions.tmpl` holds the global agent instructions, rendered to `~/.claude/CLAUDE.md` and to `~/.gemini/GEMINI.md` for `agy` and the Gemini CLI. Its `style-write` line needs the skills of [muhlba91/style-guide](https://github.com/muhlba91/style-guide).
 
 ## Antigravity CLI
 
