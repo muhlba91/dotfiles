@@ -4,7 +4,7 @@ How to rebuild a machine from this repository. The steps are in order; the repos
 
 ## 1. Installing the Command Line Tools
 
-Install git and the compilers Homebrew needs:
+Install git and the compilers [Homebrew](https://brew.sh) needs:
 
 ```bash
 xcode-select --install
@@ -12,7 +12,7 @@ xcode-select --install
 
 ## 2. Installing Homebrew and Applying chezmoi
 
-Install [Homebrew](https://brew.sh), put it on the `PATH` for this shell, then install chezmoi:
+Install Homebrew, put it on the `PATH` for this shell, then install [chezmoi](https://www.chezmoi.io):
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -36,7 +36,7 @@ The apply does the following:
 - installs the Claude Code plugin of the MCP servers
 - writes the macOS defaults and restarts Dock and Finder
 
-If a step fails, fix the cause and run `chezmoi apply` again; the scripts only run again when they failed or their input changed.
+If a step fails, fix the cause and run `chezmoi apply` again; the `run_once` and `run_onchange` scripts only run again when they failed or their input changed; the Claude Code plugin script runs on every apply.
 
 **Attention**: if `~/.oh-my-zsh` or `~/.vim/pack/plugins/start/vim-airline` already exist as git clones (an existing machine, not a fresh one), move them away before the first apply.
 
@@ -54,6 +54,8 @@ The VS Code Java extension expects it there.
 
 1. Import the public key, for example from a keyserver or a backup.
 
+1. Open a new terminal, so that `.zshrc` defines `yk-learn` and points SSH to gpg-agent.
+
 1. Insert the YubiKey and let GnuPG learn the card:
 
    ```bash
@@ -61,7 +63,7 @@ The VS Code Java extension expects it there.
    yk-learn
    ```
 
-1. Verify signing and SSH authentication through the agent:
+1. Verify signing and SSH authentication through the agent; the first command prints a signed message and the second lists the YubiKey's public key:
 
    ```bash
    echo test | gpg --clearsign
@@ -90,7 +92,15 @@ Restore the Kubernetes configuration for `kubectl` and `talosctl`. Then sign in 
 
 Restore `~/gpg/` from the backup if it is needed.
 
-## 8. Verifying the Result
+## 8. Installing the Tools
+
+Install the default Node.js and Python versions in a new terminal:
+
+```bash
+mise install
+```
+
+## 9. Verifying the Result
 
 List the differences from the repository and check the chezmoi setup:
 
