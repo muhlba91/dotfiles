@@ -97,6 +97,7 @@ brew:
     - antigravity
     - antigravity-cli
     - bbedit
+    - caffeine
     - calibre
     - claude
     - claude-code@latest
