@@ -1,5 +1,5 @@
 {{- /* chezmoi:modify-template */ -}}
-{{- /* agy rewrites this file, so only the allow rules are merged into it */ -}}
+{{- /* agy rewrites this file, so only the preferences and allow rules are merged into it */ -}}
 {{- $settings := dict -}}
 {{- if trim .chezmoi.stdin -}}
 {{-   $settings = fromJson .chezmoi.stdin -}}
@@ -8,4 +8,6 @@
 {{- $allow := concat (get $permissions "allow" | default list) (list "mcp(ops-read/*)" "mcp(dev-read/*)" "mcp(home-read/*)") | uniq -}}
 {{- $_ := set $permissions "allow" $allow -}}
 {{- $_ := set $settings "permissions" $permissions -}}
+{{- $_ := set $settings "colorScheme" "adaptive" -}}
+{{- $_ := set $settings "toolPermission" "proceed-in-sandbox" -}}
 {{- toPrettyJson $settings -}}

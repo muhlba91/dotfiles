@@ -100,7 +100,20 @@ Install the default Node.js and Python versions in a new terminal:
 mise install
 ```
 
-## 9. Verifying the Result
+## 9. Linking the Agent Skills
+
+The global agent instructions need the `style-write` skill. Clone [style-guide](https://github.com/muhlba91/style-guide) and [personal-workflows](https://github.com/muhlba91/personal-workflows), then link their skills into `~/.claude/skills` and `~/.agents/skills`:
+
+```bash
+gh repo clone muhlba91/style-guide ~/Projects/style-guide
+gh repo clone muhlba91/personal-workflows ~/Projects/personal-workflows
+make -C ~/Projects/style-guide install
+make -C ~/Projects/personal-workflows install DOMAINS="common finance engineering"
+```
+
+The links point into the checkouts; run `make install` again after moving one.
+
+## 10. Verifying the Result
 
 List the differences from the repository and check the chezmoi setup:
 

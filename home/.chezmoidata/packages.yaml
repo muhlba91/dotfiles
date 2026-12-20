@@ -33,6 +33,7 @@ brew:
     - gnupg
     - go
     - goodwithtech/r/dockle
+    - gopls
     - gradle
     - hashicorp/tap/vault
     - helm
