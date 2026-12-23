@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "mcp-remote@0.19.0",
+        "mcp-remote@0.19.1",
         "https://proxy.ai.home.muehlbachler.io/toolset/ops-read/mcp"
       ]
     },
@@ -12,7 +12,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "mcp-remote@0.19.0",
+        "mcp-remote@0.19.1",
         "https://proxy.ai.home.muehlbachler.io/toolset/dev-read/mcp"
       ]
     },
@@ -20,7 +20,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "mcp-remote@0.19.0",
+        "mcp-remote@0.19.1",
         "https://proxy.ai.home.muehlbachler.io/toolset/dev-write/mcp"
       ]
     },
@@ -28,7 +28,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "mcp-remote@0.19.0",
+        "mcp-remote@0.19.1",
         "https://proxy.ai.home.muehlbachler.io/toolset/home-read/mcp"
       ]
     },
@@ -36,7 +36,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "mcp-remote@0.19.0",
+        "mcp-remote@0.19.1",
         "https://proxy.ai.home.muehlbachler.io/toolset/home-write/mcp"
       ]
     }
