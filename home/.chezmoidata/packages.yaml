@@ -9,7 +9,6 @@ brew:
     - k0sproject/tap
     - netbirdio/tap
     - pulumi/tap
-    - siderolabs/tap
     - terraform-linters/tap
   formulae:
     - ansible
@@ -75,7 +74,6 @@ brew:
     - scorecard
     - scw
     - shellcheck
-    - siderolabs/tap/talosctl
     - sops
     - spectral-cli
     - sshpass
