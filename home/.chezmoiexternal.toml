@@ -27,5 +27,5 @@
 # renovate: datasource=git-refs depName=https://github.com/vim-airline/vim-airline
 [".vim/pack/plugins/start/vim-airline"]
     type = "archive"
-    url = "https://github.com/vim-airline/vim-airline/archive/cc4dc1e997ba91f3f104e18c6afbfae9bf2960b2.tar.gz"
+    url = "https://github.com/vim-airline/vim-airline/archive/6b8e660c814b7176204591f5aac55a2878b68544.tar.gz"
     stripComponents = 1
